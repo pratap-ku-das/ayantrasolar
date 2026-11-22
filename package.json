@@ -13,8 +13,8 @@
     "db:admin": "tsx scripts/create-admin.ts",
     "db:setup-code": "tsx scripts/staff-setup-code.ts",
     "cf:build": "node scripts/build-cloudflare.mjs",
-    "cf:preview": "wrangler dev",
-    "cf:deploy": "wrangler deploy"
+    "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
+    "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.0",
