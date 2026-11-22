@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum Role {
+  ADMIN
+  OPERATOR
+  EDITOR
+}
+enum Status {
+  RECEIVED
+  IN_REVIEW
+  SCHEDULED
+  RESOLVED
+  CLOSED
+}
+enum MessageAuthor {
+  CUSTOMER
+  STAFF
+}
+enum MessageEmailStatus {
+  NOT_REQUESTED
+  PENDING
+  ACCEPTED
+  FAILED
+}
+model Staff {
+  id String @id @default(cuid())
+  email String @unique
+  name String
+  passwordHash String
+  role Role @default(OPERATOR)
+  createdAt DateTime @default(now())
+  sessions Session[]
+  assignments Enquiry[]
+}
+model Session {
+  tokenHash String @id
+  staffId String
+  staff Staff @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+model Enquiry {
+  id String @id @default(cuid())
+  reference String @unique
+  kind String
+  name String
+  email String?
+  phone String
+  district String
+  subject String
+  message String
+  status Status @default(RECEIVED)
+  assigneeId String?
+  assignee Staff? @relation(fields: [assigneeId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  replies RequestMessage[]
+  @@index([kind, createdAt])
+  @@index([status, createdAt])
+}
+model RequestMessage {
+  id String @id @default(cuid())
+  enquiryId String
+  enquiry Enquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  author MessageAuthor
+  body String
+  emailStatus MessageEmailStatus @default(NOT_REQUESTED)
+  createdAt DateTime @default(now())
+  @@index([enquiryId, createdAt])
+}
+model RateBucket {
+  key String @id
+  count Int
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+model Content {
+  id String @id @default(cuid())
+  kind String
+  title String
+  body String
+  image String?
+  published Boolean @default(false)
+  updatedAt DateTime @updatedAt
+  @@index([kind, published])
+}
+model Setting {
+  key String @id
+  value String
+}
+model Audit {
+  id String @id @default(cuid())
+  actor String
+  action String
+  recordId String
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+}

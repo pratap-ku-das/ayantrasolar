@@ -1,0 +1,219 @@
+:root {
+  --navy: #10182a;
+  --blue: #234d99;
+  --electric: #3979d6;
+  --yellow: #ffcf7a;
+  --ink: #131c30;
+  --muted: #526076;
+  --paper: #f7f9fc;
+  --soft: #eaf0f9;
+  --line: #d8e0ed;
+  --card: #fff;
+  --graphite: #11192b;
+  --shadow: 0 20px 46px #142e6316;
+}
+
+:root[data-theme="dark"] {
+  --paper: #101725;
+  --card: #172133;
+  --soft: #1e2a40;
+  --line: #394965;
+  --ink: #f0f5ff;
+  --muted: #bac8de;
+  --blue: #9dc4ff;
+  --electric: #aacbff;
+}
+
+.btn { border-radius: 9px; }
+.btn-primary { background: #234782; color: #fff; }
+.btn-primary:hover { background: #18366a; }
+[data-theme="dark"] .btn-primary { background: #c9dfff; color: #15223d; }
+.utility { background: #172643; color: #e4ecfb; }
+.utility svg { color: var(--yellow); }
+.nav-main { background: #0a1020; color: #edf3ff; border-color: #283650; }
+.nav-main .icon-button { background: #151e34; color: #edf3ff; border-color: #394765; border-radius: 9px; }
+.nav-item > a:hover { color: #b3d3ff; }
+.nav-item[data-current="true"]::after { background: #9ac7ff; }
+.nav-actions .nav-quote, .nav-actions .nav-quote:hover { color: #15213a; background: #eef4ff; }
+.mobile-navigation { color: var(--ink); }
+.site-footer { background: #0c1323; }
+.footer-top, .footer-bottom { border-color: #35425c; }
+.footer-top p, .footer-grid address { color: #bfccdf; }
+.floating-actions a:first-child { background: #27457e; border-color: #9bb5e2; }
+
+.solar-hero {
+  position: relative;
+  overflow: clip;
+  min-height: 0;
+  padding-block: clamp(26px, 4vw, 59px);
+  background:
+    radial-gradient(ellipse at 75% 45%, #244d8a80, transparent 56%),
+    linear-gradient(135deg, #0a1020 16%, #111f3b 80%, #172d4d);
+}
+.solar-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  align-items: center;
+  gap: clamp(14px, 2vw, 34px);
+}
+.solar-hero .hero-copy { position: relative; z-index: 1; padding-block: 25px; }
+.solar-hero .hero-kicker {
+  padding: 0; border: 0; border-radius: 0; margin: 0 0 19px;
+  color: #c9dcfb; background: none; font-size: .88rem; font-weight: 720;
+}
+.solar-hero h1 {
+  font-size: clamp(3.05rem, 5.8vw, 6.1rem);
+  letter-spacing: -.071em;
+  line-height: .98;
+  text-wrap: pretty;
+}
+.solar-hero h1 em { display: block; color: var(--yellow); margin-top: .08em; }
+.solar-hero .hero-subtitle { color: #d3e0f5; max-width: 43ch; margin-block: 24px 28px; }
+.home-hero.solar-hero .btn-primary { background: var(--yellow); color: #1b2236; }
+.home-hero.solar-hero .btn-primary:hover { background: #ffdb9a; }
+.solar-hero .hero-copy .btn-outline { border-color: #738ab7; background: #12203c80; }
+.solar-hero .hero-copy .btn-outline:hover { background: #283b60; }
+.solar-hero-visual {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 430px;
+  aspect-ratio: 1.04;
+  isolation: isolate;
+  display: grid;
+  justify-items: end;
+  align-items: end;
+}
+.solar-hero-visual picture { inset: 0 4% 10%; z-index: 0; pointer-events: none; }
+.solar-hero-visual img { object-fit: contain; filter: drop-shadow(0 20px 35px #050b1ca6); }
+.solar-orbits {
+  position: absolute; z-index: -1; inset: 9% 0 18%; border-radius: 50%;
+  border: 1px solid #88baff5b;
+  box-shadow: inset 0 0 65px #689de02a, 0 0 95px #30599550;
+  transform: rotate(-25deg);
+}
+.solar-orbits::before {
+  content: ""; position: absolute; inset: 9%;
+  border: 1px dashed #a9caff63; border-radius: inherit;
+}
+.solar-orbits::after {
+  content: ""; position: absolute; top: 27%; right: 2%; width: 9px; aspect-ratio: 1;
+  border-radius: 50%; background: #c0dcff; box-shadow: 0 0 22px #7ab8ff;
+}
+.solar-hero .studio-launch {
+  position: relative; z-index: 1; inset: auto;
+  background: #14213beb; border: 1px solid #677fae; border-radius: 12px;
+}
+.solar-hero .studio-launch > span:first-child { background: var(--yellow); color: #1b2844; border-radius: 7px; }
+
+.solar-shortcuts { background: #101a30; color: #edf4ff; }
+.solar-shortcuts .quick-links { border-color: #334666; }
+.solar-shortcuts .quick-links > a { border-color: #334666; }
+.solar-shortcuts .quick-links > a:hover { background: #1b2a48; }
+.solar-shortcuts .quick-links small { color: #bdcbe3; }
+.solar-shortcuts .tile-icon { background: #233553; color: var(--yellow); border-radius: 9px; }
+
+.solar-compare { background: #0e1629; color: #f1f6ff; }
+.compare-heading { max-width: 46rem; margin: 0 auto clamp(24px, 4vw, 47px); text-align: center; }
+.compare-heading p { color: #c1d0e8; margin-top: 12px; }
+.system-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 22px); }
+.system-option {
+  display: flex; flex-direction: column; align-items: start; min-width: 0;
+  padding: clamp(18px, 2.7vw, 38px); border-radius: 20px;
+  background: #18243c; border: 1px solid #344667;
+}
+.system-option[data-system="hybrid"] { background: linear-gradient(155deg, #284878, #1c2b46 70%); border-color: #7899cf; }
+.system-icon {
+  display: grid; place-items: center; width: 45px; aspect-ratio: 1;
+  color: #dce9ff; background: #2a4064; border-radius: 9px; margin-bottom: 22px;
+}
+.system-option[data-system="hybrid"] .system-icon { color: #242e42; background: var(--yellow); }
+.system-option h3 { font-size: clamp(1.5rem, 3vw, 2.4rem); }
+.system-option p { color: #c5d3e9; margin-bottom: 18px; }
+.system-option dl { width: 100%; margin: auto 0 23px; }
+.system-option dl > div {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding-block: 9px; border-bottom: 1px solid #435477; font-size: .91rem;
+}
+.system-option dt { color: #bfcde4; }
+.system-option dd { text-align: right; font-weight: 750; }
+.system-option .btn-outline { border-color: #708ab4; color: #edf4ff; }
+.system-option .btn-outline:hover { background: #2c4165; }
+.solar-compare .flow-panel { margin-top: 24px; }
+.flow-panel { background: #172743; border-radius: 16px; }
+.flow-panel p { color: #d3e2f9; }
+.flow-map {
+  border-color: #7186a9; color: #e3edff;
+  background: repeating-linear-gradient(0deg, transparent 0 16px, #a8c4fb23 16px 17px), repeating-linear-gradient(90deg, transparent 0 16px, #a8c4fb23 16px 17px), #1b2f50;
+}
+.flow-wire { stroke: #accbff; }
+.flow-map span, .flow-right [data-connected="false"] span { background: #243c64; border-color: #9ab4df; }
+.flow-map > div:nth-of-type(2) span { color: #1d2b44; }
+.chips button[aria-pressed="true"] { background: #dce9ff; border-color: #bacff3; color: #192641; }
+
+.journey-heading { display: grid; gap: 21px; justify-items: center; text-align: center; margin-bottom: 33px; }
+.journey-heading h2 { max-width: 23ch; }
+.journey-switch {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+  max-width: 100%; background: var(--soft); border: 1px solid var(--line);
+  border-radius: 12px; padding: 4px;
+}
+.journey-switch button { min-height: 44px; padding: 8px 20px; border-radius: 8px; font-weight: 750; }
+.journey-switch [aria-pressed="true"] { background: #203b6a; color: #fff; }
+.journey-content {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(24px, 6vw, 100px); align-items: center;
+}
+.journey-photo { position: relative; aspect-ratio: 1.62; border-radius: 20px; overflow: hidden; background: var(--soft); }
+.journey-photo figcaption {
+  position: absolute; bottom: 12px; left: 12px; background: #111c31e8; color: #edf4ff;
+  padding: 3px 9px; border-radius: 5px; font-size: .82rem;
+}
+.journey-info > svg { color: var(--blue); margin-bottom: 17px; }
+.journey-info h3 { font-size: clamp(1.65rem, 3vw, 2.85rem); max-width: 17ch; }
+.journey-info p { margin-block: 14px 21px; color: var(--muted); max-width: 42ch; }
+.home-systems { background: var(--soft); }
+.photo-card, .panel, .home-solution { border-radius: 14px; }
+.solar-product-grid { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 14px; }
+.solar-product-grid .feature-photo { border-radius: 16px; }
+.feature-photo::after { background: linear-gradient(0deg, #071222fa, transparent 82%); }
+.callout { background: radial-gradient(circle at 90% 20%, #35578c, #142342 72%); border-radius: 20px; }
+.callout .btn-primary { color: #192641; }
+.callout .btn-outline { border-color: #a3b8da; }
+.photo-head { background: #172440; }
+.photo-head .page-copy p, .photo-head .crumbs { color: #c9dcfa; }
+.photo-head .btn-primary, [data-theme="dark"] .photo-head .btn-primary { background: var(--yellow); color: #192641; }
+.photo-head .btn-primary:hover, [data-theme="dark"] .photo-head .btn-primary:hover { background: #ffdb9a; color: #192641; }
+.page-style-tool { background: #202f50; }
+.page-style-tool .page-copy p, .page-style-tool .crumbs { color: #dceaff; }
+.page-style-tool .page-symbol { background: #31466d; border-color: #738cb9; color: var(--yellow); }
+.page-symbol { box-shadow: 0 0 0 14px #467bc314, 0 0 0 28px #467bc30d; }
+.link-card[data-system="hybrid"] { background: #263d62; border-color: #637eae; }
+.link-card[data-system="hybrid"] :is(p, dt) { color: #dce8ff; }
+.link-card[data-system="hybrid"] .system-facts > div { border-color: #6d85ac; }
+.fields :is(input, textarea, select), .lead-controls select { border-color: #8396b7; border-radius: 8px; }
+.admin-layout aside { background: #18243d; color: #e5eeff; }
+.admin-layout nav a[aria-current="page"], .admin-layout nav a:hover { background: #2c4067; color: #f1f6ff; }
+
+@media (max-width: 950px) {
+  .solar-hero-visual { min-height: 355px; }
+  .solar-product-grid { grid-template-columns: 1fr 1fr; }
+  .solar-product-grid > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .solar-hero-layout, .journey-content { grid-template-columns: minmax(0, 1fr); }
+  .solar-hero .hero-copy { padding-block: 12px 9px; }
+  .solar-hero h1 { font-size: clamp(2.4rem, 9.2vw, 4.35rem); }
+  .solar-hero .hero-subtitle { margin-block: 17px 20px; }
+  .solar-hero-visual { min-height: 0; aspect-ratio: 1.12; max-height: 540px; }
+  .solar-hero-visual picture { inset: 0 7% 13%; }
+  .solar-hero .studio-launch { justify-self: center; }
+  .system-options { grid-template-columns: minmax(0, 1fr); }
+  .system-icon { margin-bottom: 13px; }
+  .compare-heading { text-align: start; }
+  .journey-content { gap: 20px; }
+}
+@media (max-width: 450px) {
+  .solar-product-grid { grid-template-columns: minmax(0, 1fr); }
+  .journey-switch button { padding-inline: 13px; }
+}
