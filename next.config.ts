@@ -8,6 +8,10 @@ const config: NextConfig = {
     transpilePackages: ["@prisma/client"],
     // The Worker must import precompiled WASM instead of compiling it from disk.
     turbopack: { resolveAlias: { "@prisma/client": "@prisma/client/wasm.js" } },
+    // Keep the compiled Prisma chunk in .next, not unrelated source WASM traced by Turbopack.
+    outputFileTracingExcludes: {
+      "/*": ["./node_modules/**/*.wasm", "./node_modules/.prisma/**/*.wasm"],
+    },
   }),
   async headers() {
     return [{ source: "/:path*", headers: [
