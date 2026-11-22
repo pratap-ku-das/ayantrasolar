@@ -1,9 +1,9 @@
 import "dotenv/config";
 import { randomBytes } from "node:crypto";
-import { PrismaClient } from "@prisma/client";
+import { createPrismaClient } from "../src/lib/prisma-client";
 import { setupCodeDigest, setupCodeLifetime, setupSettingKey } from "../src/lib/staff-setup";
 
-const db = new PrismaClient();
+const db = createPrismaClient();
 async function main() {
   if (await db.staff.count({ where: { role: "ADMIN" } })) {
     console.error("An administrator already exists. Use Settings → Staff accounts for additional users.");

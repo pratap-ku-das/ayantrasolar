@@ -17,6 +17,16 @@ The Windows preview uses a separate loopback-only PostgreSQL instance on port 55
 
 ## Deploy to ayantrasolar.in
 
+### Cloudflare Workers
+
+- Connect the `main` branch of the GitHub repository to the `ayantrasolar` Worker. Use root directory `/`, leave **Build command** blank, and use `npx wrangler deploy` as the **Deploy command**. Wrangler runs the OpenNext build declared in `wrangler.jsonc`. The project declares Node 24 in `.node-version`.
+- Create a production PostgreSQL database reachable from Workers. Add its TLS-enabled URL as the Worker runtime secret `DATABASE_URL`. Alternatively, configure Hyperdrive and declare its ID as the `HYPERDRIVE` binding in `wrangler.jsonc`. Apply the checked-in migrations once from a trusted environment connected to that database with `npx prisma migrate deploy`. The local preview database is loopback-only and is not the production database.
+- Set Worker runtime secrets `APP_SECRET` and `RESEND_API_KEY`. Set runtime variables `RESEND_FROM=AYANTRA <requests@ayantrasolar.in>` and `PUBLIC_ORIGIN` to the exact HTTPS origin in use. For initial Worker testing, use its assigned `workers.dev` origin. After connecting `ayantrasolar.in`, change the origin to `https://ayantrasolar.in`. Leave `LOCAL_PREVIEW` unset. The build does not need production database or email secrets.
+- Verify the Worker URL before connecting the custom domain. Workers Custom Domains require the domain’s DNS zone on Cloudflare. If the zone is moving from GoDaddy, copy and verify the existing email DNS records, including Resend DKIM and CNAMEs and any mailbox MX records, before switching nameservers. Leave Resend CNAMEs DNS-only.
+- Run `npm run cf:build` to produce the Worker bundle locally, or `npm run cf:preview` to build and start the local Workers runtime. Use a checkout without any Next.js `.env` files because OpenNext includes those files' values in its bundle. Set local Worker secrets in an ignored `.dev.vars` file.
+
+### Node.js hosting
+
 - Deploy the Next.js app to a Node.js platform. Set the primary origin to `https://ayantrasolar.in` and configure TLS. Keep `LOCAL_PREVIEW` disabled.
 - Provision production PostgreSQL and configure `DATABASE_URL` and `APP_SECRET` through server secrets. Apply the checked-in migration with `npx prisma migrate deploy`. Build with `npm run build` and start with `npm start`.
 - Set `TRUST_PROXY=true` only if the platform strips inbound client forwarding headers and supplies a trusted client IP. With no trusted forwarding header, rate limits use a shared bucket per endpoint as well as the appropriate request identifier.

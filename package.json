@@ -1,1 +1,61 @@
-{"name":"ayantra","version":"1.0.0","private":true,"scripts":{"dev":"next dev","build":"prisma generate && next build","start":"next start","typecheck":"tsc --noEmit","lint":"eslint src","test":"tsx --test tests/*.test.ts","db:setup":"prisma db push","db:admin":"tsx scripts/create-admin.ts","db:setup-code":"tsx scripts/staff-setup-code.ts"},"dependencies":{"next":"^16.2.0","react":"^19.2.0","react-dom":"^19.2.0","@fontsource-variable/manrope":"^5.2.0","@prisma/client":"^6.19.0","@react-three/fiber":"^9.5.0","@react-three/drei":"^10.7.0","three":"^0.182.0","lucide-react":"^0.577.0","framer-motion":"^12.23.0","react-hook-form":"^7.71.0","@hookform/resolvers":"^5.2.0","zod":"^4.3.0","clsx":"^2.1.1","tailwind-merge":"^3.4.0","@radix-ui/react-slot":"^1.2.4","class-variance-authority":"^0.7.1","nodemailer":"^7.0.0","dotenv":"^17.2.0"},"devDependencies":{"prisma":"^6.19.0","@types/node":"^24.0.0","@types/react":"^19.2.0","@types/react-dom":"^19.2.0","@types/three":"^0.182.0","@types/nodemailer":"^7.0.0","typescript":"^5.9.0","tailwindcss":"^4.2.0","@tailwindcss/postcss":"^4.2.0","eslint":"^9.39.0","eslint-config-next":"^16.2.0","tsx":"^4.21.0","@playwright/test":"^1.57.0"}}
+{
+  "name": "ayantra",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "tsx --test tests/*.test.ts",
+    "db:setup": "prisma db push",
+    "db:admin": "tsx scripts/create-admin.ts",
+    "db:setup-code": "tsx scripts/staff-setup-code.ts",
+    "cf:build": "node scripts/build-cloudflare.mjs",
+    "cf:preview": "wrangler dev",
+    "cf:deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@hookform/resolvers": "^5.2.0",
+    "@prisma/adapter-pg": "6.19.3",
+    "@prisma/client": "^6.19.0",
+    "@radix-ui/react-slot": "^1.2.4",
+    "@react-three/drei": "^10.7.0",
+    "@react-three/fiber": "^9.5.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dotenv": "^17.2.0",
+    "framer-motion": "^12.23.0",
+    "lucide-react": "^0.577.0",
+    "next": "^16.2.0",
+    "nodemailer": "^7.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "^7.71.0",
+    "tailwind-merge": "^3.4.0",
+    "three": "^0.182.0",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.18",
+    "@playwright/test": "^1.57.0",
+    "@tailwindcss/postcss": "^4.2.0",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^7.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.182.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.2.0",
+    "prisma": "^6.19.0",
+    "tailwindcss": "^4.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0",
+    "wrangler": "4.166.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
